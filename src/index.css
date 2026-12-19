@@ -1,0 +1,17 @@
+@import "tailwindcss";
+
+@theme {
+  --font-inter: "Inter", sans-serif;
+  --color-brand-green: #01CC60;
+  --color-brand-black: #000000;
+  --color-brand-gray: #CFCFCF;
+}
+
+@layer base {
+  html,
+  body {
+    background-color: #ffffff;
+    font-family: var(--font-inter);
+    color: #000000;
+  }
+}
