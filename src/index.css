@@ -14,4 +14,9 @@
     font-family: var(--font-inter);
     color: #000000;
   }
+
+  html {
+    overflow-y: scroll;
+    scrollbar-gutter: stable;
+  }
 }

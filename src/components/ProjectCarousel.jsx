@@ -1,3 +1,4 @@
+import { ArrowUpRight } from '@phosphor-icons/react'
 import ClothImage from './ClothImage'
 import { PROJECTS } from '../data/projects'
 
@@ -5,6 +6,7 @@ export default function ProjectCarousel({
   carouselWrapRef,
   cardRefs,
   cardMotionRef,
+  paused = false,
   onPointerDown,
   onPointerMove,
   onPointerUp,
@@ -26,21 +28,22 @@ export default function ProjectCarousel({
             cardRefs.current[idx] = el
           }}
           onClick={() => onCardClick(idx)}
-          className="absolute w-[30vmin] max-w-[270px] min-w-[180px] cursor-pointer"
+          className="absolute w-[38vmin] min-w-[145px] max-w-[210px] cursor-pointer sm:w-[30vmin] sm:min-w-[180px] sm:max-w-[270px]"
         >
           <ClothImage
             src={project.image}
             alt={project.title}
             motionRef={cardMotionRef}
             index={idx}
+            paused={paused}
           />
 
-          <div className="mt-2.5 flex items-start justify-between gap-3">
+          <div className="mt-2 flex flex-col gap-1 sm:mt-2.5 sm:flex-row sm:items-start sm:justify-between sm:gap-3">
             <div className="min-w-0">
-              <h2 className="text-sm font-bold tracking-tight text-black sm:text-base">
+              <h2 className="truncate text-xs font-bold tracking-tight text-black sm:text-base">
                 {project.title}
               </h2>
-              <p className="mt-1 line-clamp-2 text-[11px] font-medium leading-[1.2] text-black/80 sm:text-xs">
+              <p className="mt-0.5 line-clamp-2 text-[10px] font-medium leading-[1.25] text-black/80 sm:mt-1 sm:text-xs sm:leading-[1.2]">
                 {project.description}
               </p>
             </div>
@@ -50,9 +53,10 @@ export default function ProjectCarousel({
               target="_blank"
               rel="noreferrer"
               onClick={(e) => e.stopPropagation()}
-              className="shrink-0 text-[11px] font-medium text-[#0066FF] hover:underline sm:text-xs"
+              className="inline-flex shrink-0 items-center gap-0.5 text-[10px] font-medium text-[#0066FF] hover:underline sm:text-xs"
             >
-              {project.url}
+              visit
+              <ArrowUpRight size={12} weight="bold" aria-hidden="true" />
             </a>
           </div>
         </article>

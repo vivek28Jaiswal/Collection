@@ -113,12 +113,17 @@ function compileShader(gl, type, src) {
   return shader
 }
 
-export default function ClothImage({ src, alt, motionRef, index }) {
+export default function ClothImage({ src, alt, motionRef, index, paused = false }) {
   const wrapRef = useRef(null)
   const canvasRef = useRef(null)
   const brushRef = useRef(null)
+  const pausedRef = useRef(paused)
   const pointerPrevRef = useRef({ x: 0, y: 0, t: 0, active: false })
   const [fallback, setFallback] = useState(false)
+
+  useEffect(() => {
+    pausedRef.current = paused
+  }, [paused])
 
   useEffect(() => {
     const wrap = wrapRef.current
@@ -282,7 +287,10 @@ export default function ClothImage({ src, alt, motionRef, index }) {
 
     const render = (now) => {
       rafId = requestAnimationFrame(render)
-      if (!texReady) return
+      if (!texReady || pausedRef.current) {
+        lastTime = now
+        return
+      }
 
       const dt = Math.min((now - lastTime) / 1000, 1 / 30) || 1 / 60
       lastTime = now

@@ -19,7 +19,8 @@ export function getWrappedOffset(index, current, total) {
 }
 
 /** Computes screen-space arc transform for a card at a given wrapped offset. */
-export function getCardTransform(offset, vminPx) {
+export function getCardTransform(offset, vminPx, isCompact = false) {
+  const xSpread = isCompact ? 1.24 : 1
   const clamped = Math.max(-2.5, Math.min(2.5, offset))
   let k0 = ARC_KEYFRAMES[0]
   let k1 = ARC_KEYFRAMES[ARC_KEYFRAMES.length - 1]
@@ -36,7 +37,7 @@ export function getCardTransform(offset, vminPx) {
   const t = (clamped - k0.o) / span
 
   return {
-    x: lerp(k0.x, k1.x, t) * vminPx,
+    x: lerp(k0.x, k1.x, t) * vminPx * xSpread,
     y: lerp(k0.y, k1.y, t) * vminPx,
     rotate: lerp(k0.r, k1.r, t),
     scale: lerp(k0.s, k1.s, t),
