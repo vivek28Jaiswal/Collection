@@ -10,7 +10,7 @@
 @layer base {
   html,
   body {
-    background-color: #ffffff;
+    background-color: #01CC60;
     font-family: var(--font-inter);
     color: #000000;
   }

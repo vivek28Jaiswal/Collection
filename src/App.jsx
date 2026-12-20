@@ -13,6 +13,7 @@ import { PROJECTS } from './data/projects'
 import { getCardTransform, getWrappedOffset } from './utils/carouselMath'
 
 gsap.registerPlugin(ScrollTrigger)
+ScrollTrigger.config({ ignoreMobileResize: true })
 
 export default function App() {
   const containerRef = useRef(null)
