@@ -446,7 +446,7 @@ export default function App() {
 
       <main
         ref={containerRef}
-        className={`relative h-screen w-full overflow-hidden bg-[#01CC60] font-inter select-none ${
+        className={`relative h-dvh w-full overflow-hidden bg-[#01CC60] font-inter select-none ${
           selectedProject ? 'invisible pointer-events-none' : ''
         }`}
       >

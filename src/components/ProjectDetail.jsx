@@ -9,7 +9,7 @@ export default function ProjectDetail({ project, detailRef, onClose }) {
     <>
       <div
         ref={detailRef}
-        className="relative z-20 min-h-screen w-full opacity-0"
+        className="relative z-20 min-h-dvh w-full opacity-0"
       >
         <div className="mx-auto max-w-[560px] px-5 pt-24 pb-24 sm:px-6 sm:pt-32">
         {/* Two-image showcase grid */}
